@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App </title>
+    <style>
+        /* CSS: Clean Card UI */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFC0CB;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .weather-card {
+            background: gray;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 320px;
+            text-align: center;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #4338ca;
+        }
+
+        #weatherResult {
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="weather-card">
+        <h2>Weather App</h2>
+        <input type="text" id="cityInput" placeholder="Enter city name...">
+        <button id="getWeatherBtn">Get Weather</button>
+
+        <div id="weatherResult" class="hidden">
+            <h3 id="displayCity">City</h3>
+            <p><strong>Temp:</strong> <span id="temp">--</span>°C</p>
+            <p><strong>Humidity:</strong> <span id="humidity">--</span>%</p>
+            <p><strong>Condition:</strong> <span id="condition">--</span></p>
+        </div>
+    </div>
+
+    <script>
+        
+        const apiKey ="5a12555f5231f80738fe122a6606d73c";
+        const btn = document.getElementById('getWeatherBtn');
+
+        btn.addEventListener('click', () => {
+            const city = document.getElementById('cityInput').value;
+            
+            
+            fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
+                .then(response => {
+                    if (!response.ok) throw new Error('City not found');
+                    return response.json(); // JSON parsing
+                })
+                .then(data => {
+                    
+                    document.getElementById('weatherResult').classList.remove('hidden');
+                    document.getElementById('displayCity').innerText = data.name;
+                    document.getElementById('temp').innerText = data.main.temp;
+                    document.getElementById('humidity').innerText = data.main.humidity;
+                    document.getElementById('condition').innerText = data.weather[0].description;
+                })
+                .catch(error => {
+                    alert(error.message);
+                });
+        });
+    </script>
+</body>
+</html>
